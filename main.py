@@ -9,9 +9,15 @@ class ModelName(StrEnum):
     alexnet = "alexnet"
     resnet = "resnet"
 
+fake_items_db = [{"item_name": "Foo"}, {"item_name": "Bar"}, {"item_name": "Baz"}]
+
 @app.get("/")
 async def root():
     return {"message":"Hello, World!"}
+
+@app.get("/items/{item_id}")
+async def get_items(item_id:int, q:str | None = None):
+    return {"item": fake_items_db[item_id],"q":q}
 
 @app.get("/models/{model_name}")
 async def get_model(model_name:ModelName):
